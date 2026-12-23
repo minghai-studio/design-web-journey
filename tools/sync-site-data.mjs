@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const root = path.resolve(process.env.SITE_ROOT || process.cwd());
 const outputRoot = process.env.SITE_OUTPUT_ROOT ? path.resolve(process.env.SITE_OUTPUT_ROOT) : root;
 const checkOnly = process.argv.includes('--check');
-const siteBase = 'https://jason133728-debug.github.io/design-web-journey';
+const siteBase = 'https://minghai-studio.github.io/design-web-journey';
 const changedFiles = [];
 
 const escapeHtml = value => String(value)

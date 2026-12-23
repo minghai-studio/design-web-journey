@@ -1,4 +1,4 @@
-const baseUrl = new URL('https://jason133728-debug.github.io/design-web-journey/');
+const baseUrl = new URL('https://minghai-studio.github.io/design-web-journey/');
 const minimumHstsSeconds = 31_536_000;
 const failures = [];
 
