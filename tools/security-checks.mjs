@@ -246,7 +246,7 @@ for (const marker of [
 const productionSiteCheckPath = 'tools/check-production-site.mjs';
 const productionSiteCheckText = contents.get(productionSiteCheckPath) || '';
 for (const marker of [
-  'https://jason133728-debug.github.io/design-web-journey/',
+  'https://minghai-studio.github.io/design-web-journey/',
   'const pageChecks = [',
   'strict-transport-security',
   'content-security-policy',
