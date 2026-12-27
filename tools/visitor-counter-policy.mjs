@@ -1,4 +1,4 @@
-export const DEFAULT_ALLOWED_ORIGIN = 'https://jason133728-debug.github.io';
+export const DEFAULT_ALLOWED_ORIGIN = 'https://minghai-studio.github.io';
 export const COUNTER_NAME = 'design-web-journey';
 
 export function allowedOrigins(env = {}) {

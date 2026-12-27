@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import {
@@ -9,7 +10,7 @@ import {
   responseHeaders
 } from './visitor-counter-policy.mjs';
 
-const productionOrigin = 'https://jason133728-debug.github.io';
+const productionOrigin = 'https://minghai-studio.github.io';
 
 function makeRequest(method, {
   origin = '',
@@ -73,6 +74,24 @@ function makeEnvironment({
 async function body(response) {
   return response.json();
 }
+
+test('the configured allowlist matches the homepage and exposes a read-only count', async () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+  assert.ok(canonical, 'Homepage must declare its canonical URL');
+  const origin = new URL(canonical[1]).origin;
+  const configUrl = new URL('../wrangler.visitor-counter.jsonc', import.meta.url);
+  const config = JSON.parse(readFileSync(configUrl, 'utf8'));
+  assert.equal(origin, productionOrigin);
+  assert.equal(config.vars.ALLOWED_ORIGINS, origin);
+  assert.deepEqual([...allowedOrigins()], [origin]);
+  const { calls, env } = makeEnvironment();
+  const response = await handleVisitorRequest(makeRequest('GET', { origin }), { ...env, ...config.vars });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('access-control-allow-origin'), origin);
+  assert.deepEqual(await body(response), { count: 7 });
+  assert.equal(calls.increment, 0);
+});
 
 test('origin allowlist uses the production origin by default and trims configured values', () => {
   assert.deepEqual([...allowedOrigins({})], [productionOrigin]);

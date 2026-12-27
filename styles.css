@@ -44,3 +44,7 @@ body{background:var(--paper);color:var(--ink)}:focus-visible{outline-color:var(-
 .article-body h2[id]{scroll-margin-top:24px}
 .article-body code{padding:.1em .35em;border:1px solid var(--line);background:#fff2c8;font:500 .88em/1.5 "Noto Sans TC"}
 @media(max-width:760px){.article-toc{margin:38px 0 48px;padding:22px 20px}.article-toc ol{columns:1}.article-body .article-toc h2{font-size:20px}.article-toc li{margin-bottom:2px}.article-toc a{display:inline-flex;align-items:center;min-height:44px}}
+
+/* Keyboard-only shortcut: shown on focus, above the header. */
+.skip-link{position:absolute;top:12px;left:12px;z-index:100;padding:12px 16px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);border-radius:4px;transform:translateY(calc(-100% - 20px));}
+.skip-link:focus{transform:none;outline:2px solid var(--blue,var(--green));outline-offset:2px;}

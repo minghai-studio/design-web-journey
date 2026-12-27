@@ -1,5 +1,5 @@
 const endpoint = 'https://design-web-journey-visitor-counter.design-web-journey-worker-deploy-20260823-121852.workers.dev/api/visits';
-const productionOrigin = 'https://jason133728-debug.github.io';
+const productionOrigin = 'https://minghai-studio.github.io';
 const blockedOrigins = ['http://localhost:4173', 'http://127.0.0.1:4173'];
 
 function assert(condition, message) {
