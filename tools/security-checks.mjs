@@ -170,7 +170,7 @@ if (!workerConfigText) {
   try {
     const config = JSON.parse(workerConfigText);
     const origins = String(config.vars?.ALLOWED_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean);
-    const expectedOrigins = ['https://jason133728-debug.github.io'];
+    const expectedOrigins = ['https://minghai-studio.github.io'];
     if (JSON.stringify(origins) !== JSON.stringify(expectedOrigins)) {
       failures.push(`${workerConfigPath}: production ALLOWED_ORIGINS must contain only ${expectedOrigins[0]}`);
     }

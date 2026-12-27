@@ -22,7 +22,7 @@
     }
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "https://jason133728-debug.github.io"
+    "ALLOWED_ORIGINS": "https://minghai-studio.github.io"
   },
   "migrations": [
     {
