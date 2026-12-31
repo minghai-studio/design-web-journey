@@ -53,7 +53,7 @@ test('本次諮詢規劃不新增收件、會員或外部服務',()=>{
   const nav=home.match(/<nav id="site-nav"[^>]*>(.*?)<\/nav>/s)[1];
   const footer=home.match(/<footer>(.*?)<\/footer>/s)[1];
   assert.doesNotMatch(nav+footer,/全部文章|作品|#projects|#about|#subscribe/);
-  const legacy=home.match(/<div id="legacy-learning-content" hidden="until-found">([\s\S]*?)    <\/div>\n\n    <section class="visitor-counter"/);
+  const legacy=home.match(/<div id="legacy-learning-content" hidden="until-found">([\s\S]*?)    <\/div>\r?\n\r?\n    <section class="visitor-counter"/);
   assert.ok(legacy);
   for(const id of ['learning','projects','daily-quote-title','featured','articles','about','subscribe']) assert.ok(legacy[1].includes('id="'+id+'"'),id);
   assert.doesNotMatch(home.slice(0,home.indexOf('<!-- Historical learning content')), /練習作品|學習筆記/);
@@ -428,3 +428,13 @@ test('public staging contains the requested heading and no private pages',()=>{
   assert.match(land,/<h1>了解我的土地，<br>找到適合的開發方式。<\/h1>/);
   for(const path of ['../owner-preview','../land/member-demo.html','../land/member-demo.js','../land/member-demo.css'])assert.equal(existsSync(new URL(path,import.meta.url)),false);
 });
+
+ test('02 土地條件未查詢時八格顯示破折號，官方資料入口收起且不顯示舊技術段落',()=>{
+ const section=land.slice(land.indexOf('<h3>02 土地條件</h3>'),land.indexOf('<section id="market-reference"'));
+ const fields=[...section.matchAll(/<dd id="lookup-[a-z]+-result">([^<]*)<\/dd>/g)];
+ assert.equal(fields.length,8);assert.ok(fields.every(f=>f[1]==='—'));
+ assert.doesNotMatch(section,/尚未確認識別資料|中正區城中段三小段（189筆）|固定官方連結/);
+ assert.match(section,/<details class="official-sources"><summary>官方查證與資料來源<\/summary>/);
+ assert.match(estimateJs,/get\('lookup-missing-reason'\)\.textContent='';/);
+ assert.match(estimateJs,/get\('lookup-coverage-result'\)\.textContent=result\.rule\.bcr/);
+ });

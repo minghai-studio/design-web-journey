@@ -96,11 +96,11 @@ if(typeof document!=='undefined' && document.getElementById('calc'))document.add
  function updateChoices(){const use=useDistrictSelect();get('lookup-district-manual').hidden=use;get('lookup-district-choice').hidden=!use;get('lookup-section-choice').hidden=!use;get('lookup-section-field').hidden=kind.value==='address'||use;}
  function clearResults(){
   get('error').textContent='';
-  get('lookup-source').textContent='尚未取得土地條件。';
+  get('lookup-source').textContent='';
   get('lookup-zoning-note').textContent='';
-  get('lookup-missing-reason').textContent='尚未確認識別資料，未帶入任何個案條件。';
-  for(const key of ['area','zone','coverage','far','plan','risk'])get('lookup-'+key+'-result').textContent='待確認';
-  for(const key of ['price','value'])get('lookup-'+key+'-result').textContent='待查';
+  get('lookup-missing-reason').textContent='';
+  for(const key of ['area','zone','coverage','far','plan','risk'])get('lookup-'+key+'-result').textContent='—';
+  for(const key of ['price','value'])get('lookup-'+key+'-result').textContent='—';
  }
  function clearNumbers(){for(const key of numberKeys)get(key).value='';clearResults();}
  function syncContext(kind,values,result){document.dispatchEvent(new CustomEvent('land-identity-link',{detail:linkedContext(kind,values,result)}));}
@@ -222,12 +222,12 @@ if(typeof document!=='undefined' && document.getElementById('calc'))document.add
    get('lookup-missing-reason').textContent+=' 臺北公開地價尚未接入；比率即使有一般參考，仍不是個案核定值。';
    manual.open=false;
   }else if(result.status==='taipei_not_in_snapshot'){
-   get('lookup-status').textContent='臺北公開分區試點未收錄這筆地號，不代表土地不存在。';
-   get('lookup-source').textContent='臺北分區試點範圍：中正區城中段三小段；其他地段待接通。';
+   get('lookup-status').textContent='目前公開分區資料未收錄這筆地號，不代表土地不存在。';
+   get('lookup-source').textContent='目前未取得這筆土地的分區資料。';
    get('lookup-missing-reason').textContent+=' 臺北地價未接通、分區試點未收錄此筆，不能判定建蔽容積。';
   }else if(result.status==='not_in_snapshot'){
    get('lookup-status').textContent='本地公開快照未收錄這筆地號，不代表土地不存在。未取得土地條件。';
-   get('lookup-source').textContent='本地價格覆蓋：鶯歌區工藝段；其他地段及資料待查。';
+   get('lookup-source').textContent='目前未取得這筆土地的公告價格。';
    get('lookup-missing-reason').textContent+=' 地價快照未收錄，地籍分區與法定比率未接通。';
   }else{
    get('lookup-status').textContent='識別欄位格式已核對；此識別方式或地區的官方自動查詢尚未接通，未取得土地條件。';
