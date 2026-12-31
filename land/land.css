@@ -69,3 +69,5 @@
 @media(max-width:600px){#multi-estimate .multi-list{grid-template-columns:1fr}}
 
 @media(max-width:350px){.hero h1{font-size:29px}}
+
+#lookup-source:empty,#lookup-zoning-note:empty,#lookup-missing-reason:empty{display:none}.official-sources{margin-top:12px}.official-sources summary{cursor:pointer;color:var(--deep);font-weight:650}
