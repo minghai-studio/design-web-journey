@@ -43,6 +43,9 @@ jobs:
       - name: Run Worker unit tests
         run: node --test tools/visitor-counter-policy.test.mjs
 
+      - name: Run public land estimate unit tests
+        run: node --test tools/land-estimate.test.mjs tools/demand-demo.test.mjs tools/multi-estimate.test.mjs
+
       - name: Check article data synchronization
         run: node tools/sync-site-data.mjs --check
 

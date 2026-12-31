@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="土地開發初步面積試算與服務流程示意。"><title>土地開發之路｜土地開發評估</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="land.css"><script src="public-land-data.js" defer></script><script src="taipei-zone-data.js" defer></script><script src="estimate.js" defer></script><script src="demand-demo.js" defer></script><script src="multi-estimate.js" defer></script><script src="zoning-reference.js" defer></script><script src="market-data.js" defer></script><script src="market.js" defer></script></head>
+<body><a class="skip" href="#main">跳至主要內容</a><header><div class="wrap nav"><a class="brand" href="../index.html">明海 · 土地開發之路</a><nav aria-label="主要導覽"><a href="../index.html">明海首頁</a><a href="#services">開發服務</a><a href="#estimate">土地試算</a><a href="#member">會員規劃</a><a href="#consult-demo">智能諮詢</a></nav></div></header><main id="main" tabindex="-1"><section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">從一塊土地，開始規劃</p><h1>了解我的土地，<br>找到適合的開發方式。</h1><p class="lead">土地活化、合建、危老與都市更新。先掌握基地與基準容積，再評估下一步。</p><p class="lookup-status">網站建置中｜免費查詢與試算已可使用；正式會員、人工聯繫及收件尚未開放。不保存訪客資料。</p><a class="primary" href="#estimate">門牌／地號／建號試算</a><p class="muted">初步條件估算，非正式估價或建築許可。</p></div><aside class="panel"><p class="eyebrow">會員規劃</p><h2>深入了解每一塊土地</h2><p>會員規劃提供個案評估成果、必要依據及下一步建議。</p></aside></div></section><div class="wrap"><section id="services" class="section"><p class="eyebrow">開發服務</p><h2>您想了解哪一種開發方式？</h2><div class="cards"><article class="panel"><h3>土地評估</h3><p>初步了解面積、土地使用分區、建蔽與容積。</p></article><article class="panel"><h3>合建與自建</h3><p>後續由合適專業人員核實成本與分配條件。</p></article><article class="panel"><h3>危老／都市更新</h3><p>依個案條件、法規與主管機關核實重建資格。</p></article></div></section><section id="estimate" class="section"><p class="eyebrow">訪客免費試算</p><h2>從您知道的門牌、地號或建號開始</h2><p class="muted">先選識別方式，不需要先知道土地坪數或建蔽率。目前新北市地段可選，鶯歌區工藝段的公開地價、臺北市中正區城中段三小段的分區參考可查；其他資料逐步接通，不會用猜測的數字計算。</p>
+  <div class="panel estimate-entry"><h3>01 選擇查詢方式（二選一）</h3><div class="lookup-actions estimate-entry-actions"><a id="identity-entry" class="primary" href="#lookup-entry">用門牌／地號／建號查詢</a><a id="manual-entry" class="light" href="#estimate-manual">已有土地資料，自行輸入試算</a></div><p class="muted">第一種入口可查目前已公開收錄的試點資料。第二種僅供已有謄本或建築師核對數字者選填，不必先知道門牌或地號；兩種入口共用同一份清單，不需重填已加入的土地。已有土地資料入口會新增一筆；補充原筆請在03或點該筆「編輯／補充此筆」。不需完成手動補充即可查看行情及一般規範。</p></div>
+  <div class="panel multi-estimate" id="multi-estimate" aria-labelledby="multi-title">
+    <h4 id="multi-title">本次土地清單</h4><p id="multi-count" role="status">0／2 筆（含道路）</p>
+    <p class="muted">目前預覽每次最多2筆（含道路）；正式頻率限制尚未啟用。超過2筆需正式會員（尚未開通）。只在本頁記憶體，不寫入瀏覽器儲存或送件。重新載入、按清除會移除；瀏覽器返回可能保留畫面。每筆均非系統官方核實。</p>
+    <div id="multi-list" class="multi-list"></div>
+    <p id="multi-overlap-note" class="lookup-status">同類標準化識別重複不能新增；跨種類可能對到同一土地，請逐筆核對。</p>
+    <label id="multi-confirm-wrap" class="demand-choice" hidden><input id="multi-confirm" type="checkbox" autocomplete="off"><span>我已自行核對各筆實際土地沒有重疊，暫以不同標的初估（不代表官方確認）。</span></label>
+    <div class="lookup-actions"><button id="multi-add" type="button" class="primary" hidden>新增另一筆土地／道路</button><button id="lookup-clear" type="button" class="light">清除全部資料</button></div>
+    <p id="multi-status" role="status" class="lookup-status">請先選擇查詢方式。</p>
+  </div>
+  <div class="lookup-grid" id="identity-editor">
+    <div class="panel">
+      <h3 id="lookup-entry" tabindex="-1">門牌／地號／建號識別</h3>
+      <label for="lookup-kind">我知道的是</label>
+      <select id="lookup-kind" class="lookup-select" autocomplete="off"><option value="parcel">土地地號</option><option value="address">門牌地址</option><option value="building">建物建號</option></select>
+      <div class="fields lookup-fields">
+        <label>縣市<input id="lookup-city" type="text" maxlength="12" autocomplete="off" placeholder="例如新北市" list="lookup-city-options"><datalist id="lookup-city-options"><option value="新北市"></option><option value="臺北市"></option></datalist></label>
+        <label id="lookup-district-manual">行政區<input id="lookup-district" type="text" maxlength="20" autocomplete="off" placeholder="例如鶯歌區"></label>
+        <label id="lookup-district-choice" hidden>行政區（新北市）<select id="lookup-district-select" class="lookup-select" autocomplete="off"></select></label><label id="lookup-address-field">路街巷弄及門牌<input id="lookup-address" type="text" maxlength="100" autocomplete="off" placeholder="例如○○路○號"></label>
+        <label id="lookup-section-field" hidden>地段（含小段，如有）<input id="lookup-section" type="text" maxlength="40" autocomplete="off" placeholder="例如城中段三小段"></label>
+        <label id="lookup-section-choice" hidden>選擇地段（含小段）<select id="lookup-section-select" class="lookup-select" autocomplete="off"></select></label><label id="lookup-number-field" hidden><span id="lookup-number-label">地號</span><input id="lookup-number" type="text" maxlength="20" autocomplete="off" inputmode="text" placeholder="例如123-1"></label>
+      </div>
+      <div class="lookup-actions"><button type="button" id="lookup-check" class="primary">查詢公開資料</button></div>
+      <p id="lookup-status" role="status" class="lookup-status">請選擇查詢方式。</p>
+      <p class="muted">僅在本頁比對固定公開資料，不送出、儲存或把值放到網址。瀏覽器返回可能保留畫面；可按清除。不是即時正式地籍查詢。</p>
+    </div>
+    <div class="panel">
+      <h3>02 土地條件</h3>
+      <p id="lookup-source" class="lookup-status" role="status">尚未取得土地條件。</p>
+      <dl class="lookup-facts"><div><dt>公告地價（元／㎡）</dt><dd id="lookup-price-result">待查</dd></div><div><dt>公告土地現值（元／㎡）</dt><dd id="lookup-value-result">待查</dd></div><div><dt>基地面積</dt><dd id="lookup-area-result">待確認</dd></div><div><dt>使用分區</dt><dd id="lookup-zone-result">待確認</dd></div><div><dt>都市計畫內外、計畫區</dt><dd id="lookup-plan-result">待確認</dd></div><div><dt>山坡地／開發限制</dt><dd id="lookup-risk-result">待確認</dd></div><div><dt>建蔽率</dt><dd id="lookup-coverage-result">待確認</dd></div><div><dt>法定容積率</dt><dd id="lookup-far-result">待確認</dd></div></dl>
+      <p id="lookup-zoning-note" class="muted" role="status"></p><p id="lookup-missing-reason" class="muted" role="status">尚未確認識別資料，未帶入任何個案條件。</p><p><strong>臺北分區試點：中正區城中段三小段（189筆）。</strong> 此為公開套繪分區參考，資料更新2026-07-01；查到一般分區才列規範上限，特殊與複合分區待查。不表示已獲正式分區證明、地籍面積、都市計畫名稱或開發許可。<a href="https://data.gov.tw/dataset/145623" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">臺北市都發局公開資料來源</a>（政府資料開放授權條款第1版）。</p><p><strong>目前公開地價涵蓋鶯歌區工藝段。</strong> 新北市29區、1,869個地段可選；地價快照共1,263筆，API未提供年期，非房地成交價或土地面積。基地面積、法定分區、計畫區、建蔽容積、山坡地與開發限制仍須正式查核；門牌、建號的官方自動查詢尚未接通。<span id="lookup-snapshot-date">來源擷取：2026-12-31（年期待核）</span></p><p class="muted">來源：<a href="https://data.gov.tw/dataset/125323" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">新北市土地段代碼對照表</a>、<a href="https://data.gov.tw/dataset/163140" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">內政部公告地價與公告土地現值資料服務</a>（政府資料開放授權條款第1版）。</p>
+      <p><a class="light" href="https://www2.land.ntpc.gov.tw/MASP/MASP15_NEW/MASP1501index.jsp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">新北地政資訊易找查｜查標示部面積</a></p><p class="muted">新北可自行用行政區、段小段、地號或建號查面積及新舊號；建物面積不等於基地面積。若分區欄空白，都市土地另洽城鄉局或區公所核對。查到基地面積後回03補充同一筆，不必重新新增。</p><p><a class="light" href="https://maps.nlsc.gov.tw/T09/mapshow.action" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">開啟國土測繪中心官方圖資</a></p>
+      <p class="muted">固定官方連結不帶入您的門牌、地號或建號；請自行查證面積，並向主管機關確認分區與適用管制。</p>
+    </div>
+  </div>
+  <section id="market-reference" class="panel zoning-panel" aria-labelledby="market-title">
+    <p class="eyebrow">免費查詢｜區域成交統計</p>
+    <h3 id="market-title">附近房地與土地行情參考</h3>
+    <p>目前涵蓋新北市行政區層級；依交易種類及標的類型比較公開實價登錄。不是精確鄰里、同棟或單一地號估價，與上方公告地價、公告土地現值不同。</p>
+    <p class="lookup-status">統計交易期間：114/7/1–115/6/30（2025/7/1–2026/6/30），資料擷取2026-12-31。原檔7月後交易顯著稀疏，故不納入；本統計不代表目前行情或全量成交。</p>
+    <div class="fields lookup-fields"><label>新北市行政區<select id="market-district" class="lookup-select" autocomplete="off"></select></label><label>交易種類<select id="market-kind" class="lookup-select" autocomplete="off"></select></label><label>標的類型<select id="market-category" class="lookup-select" autocomplete="off" disabled></select></label></div>
+    <p id="market-link-status" class="muted" role="status">確認識別資料後，若新北行政區可辨識，會自動帶入；也可自行選擇區域。</p><p id="market-status" class="lookup-status" role="status">請選擇行政區、交易種類及標的類型。</p>
+    <dl id="market-stats" class="lookup-facts" hidden><div><dt>合格成交樣本</dt><dd id="market-count">—</dd></div><div><dt>單價中位數</dt><dd id="market-median">—</dd></div><div><dt>中間50%單價範圍</dt><dd id="market-iqr">—</dd></div></dl>
+    <p class="muted">每組至少10筆才顯示。僅納入住家用途的可比住宅型態或單筆明確都市用地；排除非空備註（包括特殊交易）、無法扣除車位、異常面積或單價、重複與極端值。四分位範圍表示中間一半成交樣本，非個案合理估價；數值四捨五入至千元／坪。房地以扣除可核實車位的建物面積計價，土地以土地面積計價，不混合。僅在本頁比對，不送出選擇。</p>
+    <p class="muted">官方來源：<a href="https://data.gov.tw/dataset/139700" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">新北市地政局不動產實價登錄資訊－買賣案件</a>（政府資料開放授權條款第1版）；<a href="https://lvr.land.moi.gov.tw/jsp/counsps.jsp" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">內政部實價查詢須知</a>。本表採篩選後單價中位數，非官方加權均價。</p>
+  </section>
+  <section id="zoning-reference" class="panel zoning-panel" aria-labelledby="zoning-title">
+    <p class="eyebrow">免費查閱｜一般法定規範</p>
+    <h3 id="zoning-title">土地使用分區・建蔽與基準容積參考</h3>
+    <p>若上方地號查到公開套繪的一般分區，本表會連動顯示規範參考；也可自行選擇已知縣市與分區。參考比率不是個案核定值，不會把比率帶入試算。</p>
+    <div class="fields lookup-fields"><label>縣市<select id="zoning-city" class="lookup-select" autocomplete="off"></select></label><label>都市計畫區<select id="zoning-plan" class="lookup-select" autocomplete="off" disabled></select></label><label>已知土地使用分區（自行選擇）<select id="zoning-class" class="lookup-select" autocomplete="off" disabled></select></label></div>
+    <p id="zoning-meta" class="muted" role="status"></p><p id="zoning-link-status" class="muted" role="status">確認識別資料後，若有可靠公開分區對照才會連動；也可自行查閱。</p><p id="zoning-status" class="lookup-status" role="status">請選擇縣市。</p>
+    <div id="zoning-rate-table" hidden><table class="zoning-table"><caption>一般規範表列上限（非個案許可）</caption><thead><tr><th scope="col">分區</th><th scope="col">建蔽率</th><th scope="col">基準容積率</th></tr></thead><tbody><tr><th scope="row" id="zoning-name">—</th><td id="zoning-bcr">—</td><td id="zoning-far">—</td></tr></tbody></table><p id="zoning-conditions" class="muted"></p></div>
+    <p class="muted">22縣市查詢結構已建立。臺北市僅部分一般分區規範已收錄；新北市有計畫名稱索引，尚缺各計畫分區比率；其他縣市待建置。特殊分區、道路、都市計畫書圖、細部計畫、山坡地與其他管制仍須逐案確認。一般表列上限不含附條件建蔽放寬或開發獎勵。</p>
+    <p class="muted">官方來源：臺北市土地使用分區管制自治條例，114/7/9修正（2026-12-31核對）。<a href="https://laws.gov.taipei/Law/LawSearch/LawChapterArticle/FL003962?chapterno=2" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">第10、11-1條</a>、<a href="https://laws.gov.taipei/Law/LawSearch/LawChapterArticle/FL003962?chapterno=3" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">第25條</a>、<a href="https://laws.gov.taipei/Law/LawSearch/LawChapterArticle/FL003962?chapterno=4" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">第37條</a>。新北市：<a href="https://web.law.ntpc.gov.tw/Scripts/FLAWDOC01.aspx?fcode=C0150108&amp;flno=17" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">第17條</a>、<a href="https://web.law.ntpc.gov.tw/Scripts/FLAWDOC01.aspx?fcode=C0150108&amp;flno=36" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">第36條</a>、<a href="https://web.law.ntpc.gov.tw/Scripts/FLAWDOC01.aspx?fcode=C0150108&amp;flno=39" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">第39條</a>（114/11/5修正）及<a href="https://data.gov.tw/dataset/166182" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">都市計畫範圍圖資</a>，非個案分區證明。</p>
+    <aside class="lookup-status"><strong>詳細開發評估｜會員專屬（尚未開放）</strong><br>都市更新、危老重建、容積獎勵與道路容積移轉等詳細評估，須正式會員身分驗證及公司人員核實後才可查閱或試算。訪客僅可查閱一般法定基準。</aside>
+  </section>
+  <details id="estimate-manual" class="panel estimate-manual"><summary>03 選填：補充或自行輸入已核對的土地資料</summary><p class="muted">如有謄本或建築師核對的數字，可補充目前土地或直接建立一筆。道路另列，不算入法定基地；不確定請不要猜。</p>
+    <p id="editor-status" class="muted" role="status">尚未選定土地；儲存後會新增一筆。</p><label for="land-role">這筆土地用途</label><select id="land-role" class="lookup-select" autocomplete="off"><option value="land">建築基地</option><option value="road">純道路（不計入基地）</option></select>
+    <div class="fields"><label>已核對面積（㎡）<input id="area" type="number" min="0.01" max="10000000" step="any" inputmode="decimal" autocomplete="off"></label><label id="coverage-field">建蔽率（%）<input id="coverage" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off"></label><label id="far-field">法定容積率（%）<input id="far" type="number" min="0" max="1000" step="any" inputmode="decimal" autocomplete="off"></label></div><p id="error" role="alert"></p><button id="calc" type="button" class="primary">儲存並更新試算結果</button>
+  </details>
+  <div class="panel estimate-results" aria-live="polite"><h3>04 免費試算結果</h3><p id="estimate-origin" class="lookup-status">尚未帶入條件，沒有試算結果。</p><div class="stats multi-stats"><div>基地合計（㎡）<strong id="multi-base-area">—</strong></div><div>基地合計（坪）<strong id="ping">—</strong></div><div>純道路另列（㎡）<strong id="multi-road">—</strong></div><div>最大建築投影初估（坪）<strong id="footprint">—</strong></div><div>基準計容樓地板初估（坪）<strong id="base">—</strong></div></div>
+    <p class="muted">建蔽及基準容積按各筆自身面積與比率計算後相加，不平均比率；道路完全排除。未核筆不計入合計。不同分區、重疊標的、建築線、可否依法合併與實際許可，須由專業人員逐案核實。此處沒有正式法規或地籍查核。</p>
+    <p>下一步可選擇您的開發需求，不需要留下資料。</p><p><a class="light" href="#consult-demo">試算後想聯繫明海？先看諮詢說明</a></p>
+  </div>
+</section>
+<section id="demand-demo" class="section demand-demo" aria-labelledby="demand-title">
+  <p class="eyebrow">選擇您的需求（選填）</p>
+  <h2 id="demand-title">試算後您想做什麼？</h2>
+
+  <div class="demand-grid">
+    <div class="panel">
+      <h3>先選需求，不需要留下資料</h3>
+      <label for="demand-kind">您目前想了解的方向</label>
+      <select id="demand-kind" class="lookup-select" autocomplete="off"><option value="">請選擇（選填）</option><option value="sale">土地買賣</option><option value="joint">合建</option><option value="commission">委託興建（委建）</option><option value="self">自行興建（自建）</option><option value="renewal">都市更新（都更）</option><option value="old">危老重建</option><option value="lease">設定地上權／出租</option><option value="learn">先了解，還未決定</option></select>
+      <p id="demand-status" class="muted" role="status">尚未選擇需求。</p>
+      <div id="demand-guide" class="lookup-status" aria-live="polite" hidden><p><strong>初步方向：</strong><span id="demand-direction"></span></p><p><strong>可先了解的基本條件：</strong><span id="demand-prerequisites"></span></p><p class="muted">僅為一般介紹；不代表資格認定、報價或個案方案。</p></div>
+      <button id="demand-clear" type="button" class="light">清除需求</button>
+      <p class="muted">選項只暫存在本頁，不寫入瀏覽器儲存，未送出或統計。未來規劃以匿名聚合方式了解需求類型；正式匿名聚合尚未開通。重新載入或清除可還原；瀏覽器返回可能保留畫面。不選擇也不影響免費試算。</p>
+    </div>
+    <details class="panel"><summary>個案資料與聯絡說明</summary>
+      <p>未來若希望公司保留您的個案供後續開發評估，才會另行取得明確同意；不提供資料或不同意，不影響匿名免費試算。未來聯絡方式為姓名及電話或 Email（擇一）。本頁沒有正式同意、聯絡資料欄位或送出功能。請勿提供個人資料；公司 LINE 尚未開通。</p>
+      <p class="muted">正式開通前須另行核實個人資料蒐集者、目的、範圍、保存期間、利用地區／對象／方式、權利行使管道及不提供資料的影響；行銷同意須獨立，不得由個案保留同意自動取得。本頁不代表正式個資告知或法律程序已完成，亦未接通正式人機驗證。</p>
+    </details>
+  </div>
+</section>
+<section id="member" class="section"><h2>會員專區與詳細評估申請</h2><p>若您需要更詳細的評估，未來可由會員提出申請，提供經授權的案件資料供專業人員核實；會員僅可取得其自身案件的評估結果，經專業核實後提供必要說明、可提供的方案比較與下一步建議。內部專業分析方法、成本模型及營運資料不對外提供，也不會透過會員區交付。詳細評估須由公司承辦人員及相關專業人員核實土地條件、法規及成本，完成審核後再交付個案報告；並非登入即可自動取得精確結論。</p><p>未來電子報由同一會員帳號自願訂閱或取消，不另設註冊入口。既有訂閱者可用相同且已驗證的信箱加入會員並沿用原偏好，避免重複訂閱；電子報尚未正式開放，帳號與訂閱整合也尚未實作。</p><p class="member-not-open"><strong>正式會員服務尚未開放。</strong></p></section><section id="consult-demo" class="section consult-demo" aria-labelledby="consult-title">
+  <p class="eyebrow">補充說明</p>
+  <h2 id="consult-title">明海智能諮詢｜常見問題</h2>
+  <aside class="consult-alert" aria-label="明海防詐提醒"><strong>防詐提醒</strong><p>明海目前不提供公開刊登、線上交易、付款或公開留言；正式聯絡尚未開放。請勿向不明人士支付款項或提供個人資料。</p></aside>
+  <p class="consult-alert"><strong>一般問答示範。</strong> 這是預先編寫的固定選項問答，不是即時 AI 或真人客服。不必輸入姓名、電話、電子郵件、地號或門牌，也不會傳送任何諮詢。</p>
+  <p>點開問題即可閱讀補充說明，不用重新選擇開發需求。</p>
+  <div class="consult-questions">
+    <details class="panel"><summary>如何判斷土地可建面積？</summary><div class="consult-answer"><p>可以先用已知的基地面積、建蔽率、容積率粗估可建面積。道路另列，使用分區及法規條件須由專業人員核實。試算並非建築許可。</p><a class="primary" href="#estimate">免費匿名試算</a></div></details>
+    <details class="panel"><summary>老屋重建需要先確認什麼？</summary><div class="consult-answer"><p>先了解建物合法性、使用年代、土地權利及道路條件，再比較改建、自建的可行方向。現階段不須提交任何文件。</p><a class="light" href="#member">了解專業評估流程</a></div></details>
+    <details class="panel"><summary>合建前應確認哪些條件？</summary><div class="consult-answer"><p>合建須先確認土地權利、基地條件及雙方需求，再由專業人員逐案討論分配和合作條件；沒有固定獲利承諾。</p><a class="light" href="#member">了解專業評估流程</a></div></details>
+    <details class="panel"><summary>危老與都市更新有什麼資格限制？</summary><div class="consult-answer"><p>重建資格與獎勵須依所在地法規、建物條件及相關主管機關確認，不是每一間老屋都適用。可先做基地面積初估。</p><a class="primary" href="#estimate">免費匿名試算</a></div></details>
+    <details class="panel"><summary>開發成本與收益如何評估？</summary><div class="consult-answer"><p>網站目前只提供簡易面積試算。成本、售價與收益受個案條件影響，需由明海人員及相關專業人員核實後評估；不提供內部計算模型或自動精確報告。</p><a class="light" href="#member">了解專業評估流程</a></div></details>
+    <details class="panel"><summary>試算後如何聯繫明海或申請詳細評估？</summary><div class="consult-answer"><p>一般聯繫不需會員。正式公司聯絡方式（含公司 LINE）尚未公布，目前可先匿名試算並閱讀未來會員申請與人工評估的規劃。正式啟用後，會員提出需求，經明海承辦人員及專業人員核實後，才交付該個案的必要結果。</p><div class="consult-actions"><a class="light" href="#estimate">返回免費試算</a><a class="primary" href="#member">了解會員及人工評估規劃</a></div></div></details>
+  </div>
+  <p class="muted">請勿於此提供個人或案件資料。正式聯絡方式與服務開放後才會公告。</p>
+</section></div></main><footer><div class="wrap">土地開發之路｜土地評估概念</div></footer></body></html>

@@ -3,7 +3,8 @@ const minimumHstsSeconds = 31_536_000;
 const failures = [];
 
 const pageChecks = [
-  ['', '設計網頁之路｜HTML、CSS 與網頁設計學習筆記'],
+  ['', '明海｜土地開發之路'],
+  ['land/index.html', '土地開發之路｜土地開發評估'],
   ['articles/', '全部文章｜設計網頁之路'],
   ['articles/web-design-basics.html', '網頁設計入門：12 個新手最常問的問題｜設計網頁之路'],
   ['articles/learn-codex.html', '先學會操作 Codex：我的網頁設計第一步｜設計網頁之路'],
