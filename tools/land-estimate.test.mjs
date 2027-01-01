@@ -16,7 +16,7 @@ const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const land = readFileSync(new URL('../land/index.html', import.meta.url), 'utf8');
 test('首頁唯一主標題為土地研究入口，並置於既有學習內容之前',()=>{
   assert.equal((home.match(/<h1\b/g)||[]).length,1);
-  assert.match(home,/<h1 id="land-home-title">明海土地開發<br>專業評估<\/h1>/);
+  assert.match(home,/<h1 id="land-home-title">初五建設股份有限公司<br>土地開發專業評估<\/h1>/);
   assert.ok(home.indexOf('id="land-home-title"') < home.indexOf('id="learning"'));
   assert.match(home,/<link rel="canonical" href="https:\/\/minghai-studio\.github\.io\/design-web-journey\/"/);
 });
@@ -65,14 +65,14 @@ test('本次諮詢規劃不新增收件、會員或外部服務',()=>{
     assert.match(home,new RegExp('<article class="land-service" id="'+id+'">'));
   }
   assert.match(home,/assets\/land-social-preview\.svg/);
-  assert.match(home,/土地開發概念示意圖（非明海實績或實際建案）/);
+  assert.match(home,/土地開發概念示意圖（非初五建設股份有限公司實績或實際建案）/);
   assert.match(home,/本網站尚未提供完整成本試算/);
   assert.ok(readFileSync(new URL('../assets/land-social-preview.svg',import.meta.url)).length>1000);
  });
 
  test('新版土地頁統一使用土地開發之路，原網址與歷史資料保留',()=>{
-  assert.match(home,/<title>明海｜土地開發之路<\/title>/);
-  assert.match(land,/<title>土地開發之路｜土地開發評估<\/title>/);
+  assert.match(home,/<title>初五建設股份有限公司｜土地開發之路<\/title>/);
+  assert.match(land,/<title>初五建設股份有限公司｜土地開發評估<\/title>/);
   assert.doesNotMatch(home+land,/設計開發之路/);
   assert.match(home,/<link rel="canonical" href="https:\/\/minghai-studio\.github\.io\/design-web-journey\/"/);
  });
@@ -86,14 +86,14 @@ test('本次諮詢規劃不新增收件、會員或外部服務',()=>{
   assert.doesNotMatch(land,/<form\b/);
  });
 
-test('明海首頁不連會員操作示範，保留正式籌備提示',()=>{
+test('初五建設股份有限公司首頁不連會員操作示範，保留正式籌備提示',()=>{
   assert.match(home,/<a class="land-secondary" href="land\/index\.html#member">了解詳細評估申請（籌備中）<\/a>/);
   assert.doesNotMatch(home,/href="land\/member-demo\.html/);
   assert.match(home,/目前未開通線上諮詢收件或會員登入/);
 });
 test('匿名試算下一步連到諮詢，會員原型仍保留其功能',()=>{
   assert.match(land,/網站建置中｜免費查詢與試算已可使用；正式會員、人工聯繫及收件尚未開放/);
-  assert.match(land,/href="#consult-demo">試算後想聯繫明海？先看諮詢說明/);
+  assert.match(land,/href="#consult-demo">試算後想聯繫初五建設股份有限公司？先看諮詢說明/);
 });
 
 test('電子報同一會員入口、預設不訂閱並明示舊偏好整合仍未實作',()=>{
@@ -103,21 +103,21 @@ test('電子報同一會員入口、預設不訂閱並明示舊偏好整合仍�
 
 test('首頁與試算結果使用同一個固定諮詢入口，不新增正式收件連結',()=>{
   assert.ok(home.includes('href="land/index.html#consult-demo">智能開發諮詢'));
-  assert.ok(home.includes('href="land/index.html#consult-demo">了解如何聯繫明海（建置中）'));
-  assert.ok(land.includes('href="#consult-demo">試算後想聯繫明海？先看諮詢說明'));
+  assert.ok(home.includes('href="land/index.html#consult-demo">了解如何聯繫初五建設股份有限公司（建置中）'));
+  assert.ok(land.includes('href="#consult-demo">試算後想聯繫初五建設股份有限公司？先看諮詢說明'));
   assert.equal((land.match(/id="consult-demo"/g)||[]).length,1);
 });
 test('六類固定諮詢選項不需腳本、個資、外部聯絡或正式送件',()=>{
   const section=land.match(/<section id="consult-demo".*?<\/section>/s)[0];
   assert.equal((section.match(/<details\b/g)||[]).length,6);
   assert.equal((section.match(/<summary>/g)||[]).length,6);
-  for(const topic of ['土地可建面積','老屋重建','合建前應確認','危老與都市更新','開發成本與收益','如何聯繫明海'])assert.ok(section.includes(topic));
+  for(const topic of ['土地可建面積','老屋重建','合建前應確認','危老與都市更新','開發成本與收益','如何聯繫初五建設股份有限公司'])assert.ok(section.includes(topic));
   assert.match(section,/一般問答示範。/);
   assert.match(section,/不是即時 AI 或真人客服/);
   assert.match(section,/正式公司聯絡方式（含公司 LINE）尚未公布/);
   assert.match(section,/一般聯繫不需會員/);
   assert.match(home,/公司 LINE 等正式聯絡管道待公布/);
-  assert.match(section,/明海承辦人員及專業人員核實後，才交付/);
+  assert.match(section,/初五建設股份有限公司承辦人員及專業人員核實後，才交付/);
   assert.doesNotMatch(section,/<(?:form|input|textarea|script|iframe)\b|(?:href|src)="(?:https?:|\/\/|mailto:|tel:)/i);
   const links=[...section.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
   assert.ok(links.every(h=>['#estimate','#member'].includes(h)));
@@ -183,7 +183,7 @@ test('查詢輸入不發送、持久儲存、不動態拼接網址或自由資�
 
 test('訪客首頁及諮詢可見防詐提醒，無假客服、刊登、交易或個資收件承諾',()=>{
   for(const page of [home,land]){
-    assert.match(page,/明海目前不提供公開刊登、線上交易、付款或公開留言；正式聯絡尚未開放/);
+    assert.match(page,/初五建設股份有限公司目前不提供公開刊登、線上交易、付款或公開留言；正式聯絡尚未開放/);
     assert.match(page,/請勿向不明人士支付款項或提供個人資料/);
     assert.doesNotMatch(page,/<(?:form|iframe|textarea)\b/i);
     assert.doesNotMatch(page,/(?:href|action|formaction)="(?:mailto:|tel:|sms:|javascript:)/i);
@@ -438,3 +438,13 @@ test('public staging contains the requested heading and no private pages',()=>{
  assert.match(estimateJs,/get\('lookup-missing-reason'\)\.textContent='';/);
  assert.match(estimateJs,/get\('lookup-coverage-result'\)\.textContent=result\.rule\.bcr/);
  });
+
+test('公司登記全名一致於兩個公開頁及社群預覽圖片',()=>{
+  const svg=readFileSync(new URL('../assets/land-social-preview.svg',import.meta.url),'utf8');
+  for(const content of [home,land,svg]) {
+    assert.ok(content.includes('初五建設股份有限公司'));
+    assert.doesNotMatch(content,/明海/);
+  }
+  assert.match(svg,/<title id="title">初五建設股份有限公司｜土地研究與開發<\/title>/);
+  assert.match(svg,/>初五建設股份有限公司 · 土地開發之路<\/text>/);
+});

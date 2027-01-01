@@ -1,7 +1,7 @@
 /* Minghai homepage only: retain original learning pages, scripts and security. */
 .land-home{background:#f4f7f4;--land-paper:#f4f7f4;--land-ink:#20332f;--land-muted:#4d655e;--land-line:#d4e0d9;--land-deep:#12473e;--land-light:#e6efe8;--land-accent:#d5a960}
 .land-home .site-header{background:#fff;border-bottom:1px solid var(--land-line);gap:18px}
-.land-home .brand{color:var(--land-deep);font-size:24px;white-space:nowrap}
+.land-home .brand{color:var(--land-deep);font-size:clamp(16px,2vw,22px);white-space:normal;min-width:0;overflow-wrap:anywhere}
 .land-home .brand small{color:var(--land-muted);font-size:13px}
 .land-home .site-header nav{gap:clamp(10px,1.5vw,24px);color:var(--land-ink);font-weight:600}
 .land-home .site-header nav a{min-height:44px;display:flex;align-items:center;white-space:nowrap}
@@ -91,3 +91,9 @@
 .land-home .land-safety-notice{margin-top:14px;padding:12px 14px;border:1px solid #ebcf98;border-radius:8px;background:#fff8e7;color:#654d25;font-size:14px;line-height:1.65}
 .land-home .land-safety-notice strong{font-weight:750}
 .land-home .land-safety-notice p{margin:4px 0 0}
+
+/* Keep the full registered company name together; size to the available hero column. */
+.land-home .brand{white-space:normal;overflow-wrap:normal;text-wrap:balance}
+.land-home .land-hero-copy{container-type:inline-size}
+.land-home #land-home-title{font-size:min(60px,9.2cqi);white-space:normal;text-wrap:balance}
+@media(max-width:280px){.land-home .brand,.land-home #land-home-title{white-space:normal;overflow-wrap:anywhere}}
